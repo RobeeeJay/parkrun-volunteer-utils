@@ -10,6 +10,8 @@ const createWindow = async () => {
   const mainWindow = new BrowserWindow({
     width: 1024,
     height: 820,
+    minWidth: 620,
+    minHeight: 480,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
@@ -33,6 +35,15 @@ const createWindow = async () => {
         fs.writeFile(CONFIG_FILENAME, JSON.stringify(config), (err) => {});
 
         const milestones = await getMilestones(resultsUrl);
+
+        // A page with no results on it is not the same as nobody having a milestone
+        if (milestones.finishers === 0) {
+          event.reply(
+            "error-fetch",
+            "Oops! There were no results on that page. Has the event published them yet?"
+          );
+          return;
+        }
 
         event.reply("latest-milestones", milestones);
       } catch (err) {
