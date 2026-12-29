@@ -1,0 +1,153 @@
+/* Same vest colours as the app's styles.css. */
+:root {
+  --ground: #f1f4f4;
+  --ink: #18242b;
+  --muted: #56666f;
+  --line: #d5dddf;
+  --band: #18242b;
+  --stripe: #b9c5ca;
+  --link: #1d5ca8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #12191d;
+    --ink: #e8eef0;
+    --muted: #9fafb6;
+    --line: #2f3d45;
+    --band: #0b1013;
+    --stripe: #6f7f87;
+    --link: #8fc1f5;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 18px/1.6 system-ui, sans-serif;
+}
+
+.wrap {
+  max-width: 1072px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* The band runs behind the top of the screenshot, which is pulled up over it. */
+header {
+  padding: 72px 0 180px;
+  background: var(--band);
+  color: #f1f4f4;
+  border-bottom: 10px solid var(--stripe);
+}
+
+h1 {
+  max-width: 13em;
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 34em;
+  margin: 20px 0 28px;
+  color: #c6d1d6;
+  font-size: 1.15rem;
+}
+
+.download {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 6px;
+  background: #dcf230;
+  color: #18242b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.download:hover {
+  background: #e9fa66;
+}
+
+.platforms {
+  margin: 10px 0 0;
+  color: #a9b8bf;
+  font-size: 0.95rem;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -140px;
+  border: 1px solid var(--stripe);
+  border-radius: 10px;
+}
+
+section {
+  max-width: 40em;
+  margin-top: 64px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 28px 0 4px;
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+ol {
+  padding-left: 1.3em;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+main a,
+footer a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid #4c9be8;
+  outline-offset: 3px;
+}
+
+footer {
+  margin-top: 80px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 44px 0 90px;
+  }
+
+  .shot {
+    margin-top: -60px;
+  }
+}
