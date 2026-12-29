@@ -27,15 +27,44 @@ function runApp(settings) {
   return { out, ...JSON.parse(line.slice("HARNESS ".length)) };
 }
 
-test("fetching milestones fills the list and the printable copy", () => {
+const pdfPages = (report) =>
+  fs
+    .readFileSync(path.join(report.out, "print.pdf"), "latin1")
+    .match(/\/Type\s*\/Page\b/g).length;
+
+test("fetching milestones lists each runner with the milestone they are near", () => {
   const report = runApp({ url: URL });
   assert.deepStrictEqual(report.console, [], "the page logged errors");
   assert.strictEqual(report.error, undefined);
-  assert.strictEqual(report.status, "Finished getting milestones");
-  assert.match(report.milestones, /Ada Test .*\n10th Parkrun/);
-  assert.match(report.milestones, /END OF LIST$/);
-  assert.match(report.printable, /Di Test/);
-  assert.ok(fs.statSync(path.join(report.out, "print.pdf")).size > 1000);
+  assert.strictEqual(report.status, "Finished getting milestones.");
+  assert.strictEqual(report.summary, "7 possible from 7 finishers last time");
+  // A name is shown exactly as written, even when it looks like HTML.
+  assert.deepStrictEqual(report.rows, [
+    ["10", "Ada Test"],
+    ["10", "Ed <b>Test</b>"],
+    ["25", "Bo Test"],
+    ["50", "Cy Test"],
+    ["100", "Di Test"],
+    ["25", "Bo Test"],
+    ["50", "Di Test"],
+  ]);
+  assert.match(report.text, /Ada Test .*\n10th Parkrun/);
+  assert.match(report.text, /END OF LIST$/);
+  assert.strictEqual(pdfPages(report), 1);
+});
+
+// The window scrolls, and a scrolling box prints only the part you can see.
+test("a long list prints on as many pages as it needs", () => {
+  const report = runApp({ url: URL, repeat: 20 });
+  assert.strictEqual(report.rows.length, 140);
+  const pages = pdfPages(report);
+  assert.ok(pages >= 4, `140 runners printed on ${pages} page(s)`);
+});
+
+test("a page with no results is an error, not an empty list", () => {
+  const report = runApp({ url: URL, page: "<html><body></body></html>" });
+  assert.match(report.status, /no results on that page/);
+  assert.strictEqual(report.resultsHidden, true);
 });
 
 // The preload script stops working silently if Electron changes its sandbox
@@ -48,5 +77,5 @@ test("the page shows the version of Electron it is running on", () => {
 test("a URL that is not a parkrun results page is refused", () => {
   const report = runApp({ url: "https://example.com/" });
   assert.match(report.status, /URL doesn't look right/);
-  assert.strictEqual(report.milestones, "");
+  assert.strictEqual(report.resultsHidden, true);
 });

@@ -1,6 +1,6 @@
 // Preloaded into the real app (electron -r) with only the network replaced.
 // Drives the page and prints what it saw as one JSON line for app.test.js.
-const { app, BrowserWindow, dialog } = require("electron");
+const { app, nativeTheme } = require("electron");
 const fs = require("fs");
 const path = require("path");
 
@@ -17,9 +17,14 @@ require.cache[nodeFetch] = {
     ok: true,
     status: 200,
     text: async () =>
-      fs.readFileSync(path.join(__dirname, "fixtures/results.html"), "utf8"),
+      settings.page ??
+      fs
+        .readFileSync(path.join(__dirname, "fixtures/results.html"), "utf8")
+        .repeat(settings.repeat ?? 1),
   }),
 };
+
+nativeTheme.themeSource = settings.theme ?? "light";
 
 const report = { console: [] };
 const finish = (code) => {
@@ -58,11 +63,23 @@ app.on("browser-window-created", (event, win) => {
             : setTimeout(poll, 50);
         poll();
       })`);
-      report.milestones = await run(
-        `document.getElementById("milestones").value`
+      report.resultsHidden = await run(
+        `document.getElementById("results").hidden`
       );
-      report.printable = await run(
-        `document.getElementById("printable").textContent`
+      report.summary = await run(
+        `document.getElementById("results-summary").textContent`
+      );
+      report.rows = await run(`
+        [...document.querySelectorAll(".runner")].map((row) =>
+          [...row.querySelectorAll(".badge, .name")].map((n) => n.textContent)
+        )
+      `);
+      report.text = await run(`milestoneText`);
+      // capturePage returns the last painted frame, which can predate the list.
+      await run(`new Promise((resolve) => setTimeout(resolve, 300))`);
+      fs.writeFileSync(
+        path.join(outDir, "window.png"),
+        (await win.webContents.capturePage()).toPNG()
       );
       fs.writeFileSync(
         path.join(outDir, "print.pdf"),
