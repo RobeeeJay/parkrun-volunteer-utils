@@ -3,6 +3,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert");
 const { spawnSync } = require("node:child_process");
+const fs = require("node:fs");
 const path = require("node:path");
 
 const APP = path.join(
@@ -40,4 +41,19 @@ test("the app is notarized, so Gatekeeper lets it open", () => {
   assert.strictEqual(stapled.status, 0, stapled.output);
   const gatekeeper = run("spctl", "-a", "-vv", "-t", "exec");
   assert.strictEqual(gatekeeper.status, 0, gatekeeper.output);
+});
+
+test("the disk image is notarized too, so downloading it raises no warning", () => {
+  const dist = path.join(__dirname, "../../dist");
+  const images = fs.readdirSync(dist).filter((file) => file.endsWith(".dmg"));
+  assert.strictEqual(images.length, 1, `found ${images}`);
+  const { status, stdout, stderr } = spawnSync(
+    "spctl",
+    [
+      ...["-a", "-vv", "-t", "open", "--context", "context:primary-signature"],
+      path.join(dist, images[0]),
+    ],
+    { encoding: "utf8" }
+  );
+  assert.strictEqual(status, 0, stdout + stderr);
 });
