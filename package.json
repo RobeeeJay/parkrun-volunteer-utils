@@ -30,7 +30,12 @@
       "category": "public.app-category.healthcare-fitness"
     },
     "win": {
-      "target": "portable"
+      "target": [
+        {
+          "target": "portable",
+          "arch": "x64"
+        }
+      ]
     },
     "files": [
       "index.html",
