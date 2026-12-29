@@ -23,16 +23,20 @@ Releases up to and including 1.0.1 aren't signed, so MacOS will refuse to open t
 # Building A Signed MacOS Release
 Signing on its own isn't enough. Apple also has to scan the app and issue a ticket for it, which they call notarizing, and without that MacOS blocks a downloaded app even when the signature is perfectly good.
 
-You need a "Developer ID Application" certificate in your keychain, which electron-builder finds by itself, and an [app-specific password](https://support.apple.com/en-gb/102654) for your Apple ID. Store the password in your keychain once, and it will prompt you for it:
+You need two things: a "Developer ID Application" certificate in your keychain, which electron-builder finds by itself, and an App Store Connect API key, which is a `.p8` file. If you already have a key for notarizing another app, the same one works here. Tell the build where it is and who it belongs to:
 
 ```sh
-xcrun notarytool store-credentials parkrun-utils --apple-id <YOUR APPLE ID> --team-id <YOUR TEAM ID>
+export APPLE_API_KEY=~/Keys/AuthKey_XXXXXXXXXX.p8
+export APPLE_API_KEY_ID=XXXXXXXXXX
+export APPLE_API_ISSUER=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
+
+The key ID is the part of the file name after `AuthKey_`. The issuer ID is on the same App Store Connect page as the keys, under Users and Access, then Integrations. Keep the `.p8` file OUT of this repository, because it can notarize anything in your name.
 
 Then every release is:
 
 ```sh
-APPLE_KEYCHAIN_PROFILE=parkrun-utils npm run app:mac
+npm run app:mac
 ```
 
-That builds the DMG and ZIP into `dist`, then checks that the app is signed, notarized and runs on both kinds of Mac. The check matters because electron-builder only mentions in passing that it skipped notarizing, and carries on as if all is well. If the last check fails, do NOT upload that build.
+That puts the DMG and ZIP into `dist`, and it waits on Apple twice, once for the app and once for the DMG around it. It finishes by checking that both are signed and notarized, and that the app runs on both kinds of Mac. The checks matter because electron-builder on its own only mentions in passing that it skipped notarizing, and carries on as if all is well. If anything fails, do NOT upload that build.

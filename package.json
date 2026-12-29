@@ -6,7 +6,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test \"test/*.test.js\"",
-    "app:mac": "electron-builder --mac && node --test \"test/packaged/*.test.js\"",
+    "app:mac": "scripts/release-mac.sh",
     "app:dir": "electron-builder --dir -mwl",
     "app:dist": "electron-builder -mwl",
     "app:native": "electron-builder"
@@ -41,6 +41,10 @@
       ],
       "hardenedRuntime": true,
       "notarize": true
+    },
+    "dmg": {
+      "sign": true,
+      "writeUpdateInfo": false
     },
     "win": {
       "target": [
