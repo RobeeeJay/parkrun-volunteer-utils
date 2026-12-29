@@ -40,3 +40,21 @@ npm run app:mac
 ```
 
 That puts the DMG and ZIP into `dist`, and it waits on Apple twice, once for the app and once for the DMG around it. It finishes by checking that both are signed and notarized, and that the app runs on both kinds of Mac. The checks matter because electron-builder on its own only mentions in passing that it skipped notarizing, and carries on as if all is well. If anything fails, do NOT upload that build.
+
+# Releasing From GitHub
+GitHub can do all of the above for you, and build the Windows app as well. It needs five secrets, and GitHub won't share them between repositories or let you read them back, so having them on another project doesn't help here. Sorry!
+
+First, open Keychain Access, find your "Developer ID Application" certificate under My Certificates, and export it as a `.p12` file with a password. Then run these, which ask you for the password and the issuer ID so that neither ends up in your shell history:
+
+```sh
+repo=RobeeeJay/parkrun-volunteer-utils
+base64 -i ~/Keys/DeveloperID.p12 | gh secret set MACOS_CERTIFICATE --repo $repo
+gh secret set MACOS_CERTIFICATE_PASSWORD --repo $repo
+gh secret set MACOS_NOTARY_KEY --repo $repo < ~/Keys/AuthKey_XXXXXXXXXX.p8
+gh secret set MACOS_NOTARY_KEY_ID --repo $repo --body XXXXXXXXXX
+gh secret set MACOS_NOTARY_ISSUER --repo $repo
+```
+
+Delete the `.p12` afterwards, as your keychain still has the certificate.
+
+To try a build without releasing anything, run the Release workflow by hand from the Actions tab. GitHub only offers that once the workflow is on `main`. To make a release, change the version in `package.json`, commit it, and push a tag to match, such as `v1.1.0`. You'll get a DRAFT release with everything attached, and nobody else sees it until you publish it.
