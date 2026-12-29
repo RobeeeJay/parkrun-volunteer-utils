@@ -6,6 +6,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test \"test/*.test.js\"",
+    "app:mac": "scripts/release-mac.sh",
     "app:dir": "electron-builder --dir -mwl",
     "app:dist": "electron-builder -mwl",
     "app:native": "electron-builder"
@@ -27,7 +28,23 @@
   "build": {
     "appId": "com.parkrun.utils.app",
     "mac": {
-      "category": "public.app-category.healthcare-fitness"
+      "category": "public.app-category.healthcare-fitness",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": "universal"
+        },
+        {
+          "target": "zip",
+          "arch": "universal"
+        }
+      ],
+      "hardenedRuntime": true,
+      "notarize": true
+    },
+    "dmg": {
+      "sign": true,
+      "writeUpdateInfo": false
     },
     "win": {
       "target": [
