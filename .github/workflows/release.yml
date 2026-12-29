@@ -120,12 +120,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      # Called by path because npx on Windows runs yarn's launchers as if they
+      # were in the current folder, and they then look for their package there.
       - name: Install dependencies
         run: |
           npx --yes yarn@1.22.22 install --frozen-lockfile
-          npx electron --version
+          node node_modules/electron/cli.js --version
       - run: npm test
-      - run: npx electron-builder --win --publish never
+      - run: node node_modules/electron-builder/cli.js --win --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: windows
