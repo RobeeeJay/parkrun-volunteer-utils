@@ -1,7 +1,39 @@
-#not-printable {
+/* Paper is always light, even when the app is in dark mode. */
+:root {
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --ink: #000000;
+  --muted: #444444;
+  --line: #bbbbbb;
+}
+
+/* The window scrolls inside a fixed height, which would print one page only. */
+body,
+main {
+  display: block;
+  height: auto;
+  overflow: visible;
+  padding: 0;
+}
+
+header,
+footer,
+.actions,
+#empty {
   display: none;
 }
 
-#printable {
-  display: block;
+.runner,
+h2,
+.note {
+  break-inside: avoid;
+}
+
+h2,
+.note {
+  break-after: avoid;
+}
+
+.badge {
+  print-color-adjust: exact;
 }

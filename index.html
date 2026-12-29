@@ -1,38 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'"
     />
-    <link rel="stylesheet" href="bootstrap.css">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" type="text/css" href="print.css" media="print" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="print.css" media="print" />
     <title>Parkrun Volunteer Helper</title>
   </head>
   <body>
-    <div id="not-printable">
-        <h1>Milestones!</h1>
+    <header>
+      <form id="fetch-form" novalidate>
+        <label for="url">Your event's latest results page</label>
+        <div class="field">
+          <input
+            type="text"
+            id="url"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="https://www.parkrun.org.uk/your-event/results/latestresults/"
+          />
+          <button type="submit" id="fetch" class="primary">
+            Find milestones
+          </button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </header>
+
+    <main>
+      <section id="empty">
+        <h1>Who's about to hit a milestone?</h1>
         <p>
-            <form>
-            <div>
-                <label>Latest Results Webpage:</label> <input type="text" id="url" placeholder="This should look like https://www.parkrun.org.uk/<YOUR PARK RUN>/results/latestresults/" />
-            </div>
-            <div>
-                <label></label> <button type="button" id="fetch" class="btn btn-primary">🏃‍♀️ Fetch</button> <span id="status">the page and look for milestones</span>
-            </div>
-            <div><label>Results:</label> <textarea id="milestones" readonly="readonly"></textarea></div>
-            <div id="actions"><button type="button" id="copy" class="btn btn-light">📋 Copy</button> <button type="button" id="print" class="btn btn-light">🖨 Print</button></div>
-            </form>
+          Paste the address of your event's latest results above. You'll get
+          everyone who could reach a milestone next Saturday, ready to copy or
+          print.
         </p>
-        <footer>
-        Built using Node.js <span id="node-version"></span>, Chromium
-        <span id="chrome-version"></span>, and Electron
-        <span id="electron-version"></span>.
-        </footer>
-    </div>
-    <div id="printable"></div>
+      </section>
+
+      <section id="results" hidden>
+        <div class="results-head">
+          <div>
+            <h1 id="results-title"></h1>
+            <p id="results-summary"></p>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy">Copy list</button>
+            <button type="button" id="print">Print</button>
+          </div>
+        </div>
+        <div id="groups"></div>
+      </section>
+    </main>
+
+    <footer>
+      Electron <span id="electron-version"></span>, Chromium
+      <span id="chrome-version"></span>, Node.js
+      <span id="node-version"></span>
+    </footer>
     <script src="./renderer.js"></script>
   </body>
 </html>

@@ -4,9 +4,9 @@ Things to make it easier for parkrun volunteers, which is... right now... one th
 ## Milestones
 Getting a list of milestones that are nice to celebrate for an upcoming Parkrun can be a horrible time consuming task, which is prone to error. Now it's prone to less error! Or maybe it's just now prone to computer error.
 
+Paste in the address of your event's latest results page, and you'll get everyone who is one run (or possibly one volunteering stint) away from a milestone, ready to copy or print.
 
-
-![Screenshot 2022-06-05 at 18 02 48](https://user-images.githubusercontent.com/1110640/172061820-23d7257d-27df-4496-b20f-90508a7c3a42.png)
+![The milestones list, with invented names](docs/milestones.png)
 
 # Installation
 
