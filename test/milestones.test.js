@@ -16,7 +16,7 @@ require.cache[nodeFetch] = {
 const { getMilestones } = require("../milestones");
 
 test("only runners one short of a milestone are listed, runs before volunteering", async () => {
-  const text = await getMilestones("https://example.invalid/");
+  const { text } = await getMilestones("https://example.invalid/");
   const found = [...text.matchAll(/^(.+) \(.*\)\n(.+) - \(/gm)].map(
     (m) => `${m[1]}: ${m[2]}`
   );

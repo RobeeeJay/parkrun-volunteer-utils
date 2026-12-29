@@ -1,8 +1,14 @@
 const cheerio = require("cheerio");
 const fetch = require("node-fetch");
 
-function getRunnerData(runnerJqElement, milestone, isVolunteeringMilestone) {
+function getRunnerData(
+  runnerJqElement,
+  target,
+  milestone,
+  isVolunteeringMilestone
+) {
   return {
+    target,
     milestone,
     name: runnerJqElement.attr("data-name"),
     club: runnerJqElement.attr("data-club"),
@@ -45,28 +51,32 @@ async function getMilestones(resultsPage) {
   console.log("Iterating parkrunners");
 
   const runners = [];
-  $("tr.Results-table-row").each(function () {
+  const rows = $("tr.Results-table-row");
+  rows.each(function () {
     const runner = $(this);
     const completedRuns = parseInt(runner.attr("data-runs"), 10);
 
     if (completedRuns == 9) {
-      runners.push(getRunnerData(runner, "10th Parkrun"));
+      runners.push(getRunnerData(runner, 10, "10th Parkrun"));
     } else if (completedRuns == 24) {
-      runners.push(getRunnerData(runner, "25th Parkrun"));
+      runners.push(getRunnerData(runner, 25, "25th Parkrun"));
     } else if ((completedRuns + 1) % 50 == 0) {
-      runners.push(getRunnerData(runner, `${completedRuns + 1}th Parkrun`));
+      runners.push(
+        getRunnerData(runner, completedRuns + 1, `${completedRuns + 1}th Parkrun`)
+      );
     }
 
     const volunteerCount = parseInt(runner.attr("data-vols"), 10);
 
     if (volunteerCount == 24) {
       runners.push(
-        getRunnerData(runner, "Possibly 25th Time Volunteering", true)
+        getRunnerData(runner, 25, "Possibly 25th Time Volunteering", true)
       );
     } else if ((volunteerCount + 1) % 50 == 0) {
       runners.push(
         getRunnerData(
           runner,
+          volunteerCount + 1,
           `Possibly ${volunteerCount + 1}th Time Volunteering`,
           true
         )
@@ -100,7 +110,12 @@ async function getMilestones(resultsPage) {
 
   milestoneText += "\nEND OF LIST";
 
-  return milestoneText;
+  return {
+    date: nextSaturday.toISOString(),
+    finishers: rows.length,
+    runners,
+    text: milestoneText,
+  };
 }
 
 module.exports = {
