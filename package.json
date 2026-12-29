@@ -5,6 +5,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
     "app:dir": "electron-builder --dir -mwl",
     "app:dist": "electron-builder -mwl",
     "app:native": "electron-builder"
@@ -20,8 +21,8 @@
   },
   "devDependencies": {
     "bootstrap": "^5.1.3",
-    "electron": "^19.0.1",
-    "electron-builder": "^23.0.3"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.parkrun.utils.app",
@@ -29,7 +30,12 @@
       "category": "public.app-category.healthcare-fitness"
     },
     "win": {
-      "target": "portable"
+      "target": [
+        {
+          "target": "portable",
+          "arch": "x64"
+        }
+      ]
     },
     "files": [
       "index.html",
