@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parkrun Volunteer Utilities</title>
+    <meta
+      name="description"
+      content="A free desktop app that lists who could reach a parkrun milestone next Saturday."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://parkrun.torturedsouls.com/" />
+    <meta property="og:title" content="Parkrun Volunteer Utilities" />
+    <meta
+      property="og:description"
+      content="A free desktop app that lists who could reach a parkrun milestone next Saturday."
+    />
+    <meta property="og:url" content="https://parkrun.torturedsouls.com/" />
+    <meta
+      property="og:image"
+      content="https://parkrun.torturedsouls.com/milestones.png"
+    />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>Know who's about to hit a milestone</h1>
+        <p class="lead">
+          Working out who to celebrate next Saturday means reading through the
+          whole results table, and it's easy to miss someone. This free app
+          reads it for you.
+        </p>
+        <p>
+          <a
+            class="download"
+            href="https://github.com/RobeeeJay/parkrun-volunteer-utils/releases/latest"
+            >Download from GitHub</a
+          >
+        </p>
+        <p class="platforms">For Windows and MacOS</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <img
+        class="shot"
+        src="milestones.png"
+        width="1024"
+        height="788"
+        alt="The app listing runners close to their 10th, 25th, 50th, 100th and 250th parkrun, followed by possible volunteering milestones. The names are invented."
+      />
+
+      <section>
+        <h2>How To Use It</h2>
+        <ol>
+          <li>
+            Open your event's page on the parkrun UK website and go to its
+            latest results.
+          </li>
+          <li>
+            Copy the address, which should look like
+            <code
+              >https://www.parkrun.org.uk/your-event/results/latestresults/</code
+            >
+          </li>
+          <li>
+            Paste it into the app and find your milestones. Then copy the list
+            to send to someone, or print it for the run director.
+          </li>
+        </ol>
+        <p>It remembers the address, so next week you only press the button.</p>
+      </section>
+
+      <section>
+        <h2>What It Looks For</h2>
+        <p>
+          Anyone in the latest results who is one run away from their 10th,
+          25th or 50th parkrun, or any multiple of 50 after that. It does the
+          same for volunteering at 25, 50 and every 50 after.
+        </p>
+        <p>
+          It only knows about people who finished last time, so somebody
+          coming back after a week off won't be on the list. The volunteering
+          ones are only possible milestones, so check with the person before
+          you announce it!
+        </p>
+      </section>
+
+      <section>
+        <h2>Installing It</h2>
+        <h3>Windows 10 And 11</h3>
+        <p>
+          Download the EXE file, put it anywhere you want it to live and run it
+          from there.
+        </p>
+        <h3>MacOS</h3>
+        <p>
+          Download the DMG file, open it and drag the app to your Applications
+          folder. Releases after 1.0.1 need MacOS 13 (Ventura) or newer.
+        </p>
+        <p>
+          Version 1.0.1 and earlier aren't signed, so MacOS will block those
+          until you
+          <a
+            href="https://support.apple.com/en-gb/guide/mac-help/mh40616/mac"
+            >give them permission to open</a
+          >.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          Made by <a href="https://torturedsouls.com">Robeena Shepherd</a>. The
+          <a href="https://github.com/RobeeeJay/parkrun-volunteer-utils"
+            >source is on GitHub</a
+          >, and so is the place to
+          <a href="https://github.com/RobeeeJay/parkrun-volunteer-utils/issues"
+            >report a problem</a
+          >.
+        </p>
+        <p>
+          This is an unofficial tool. It isn't made or endorsed by parkrun.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
